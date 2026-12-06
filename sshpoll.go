@@ -39,7 +39,7 @@ const remoteProbeCmd = `echo '---CPU---'; awk '/^cpu /{print $2,$3,$4,$5,$6,$7,$
 	`echo '---DISK---'; df -P / | awk 'NR==2{print $5}'; ` +
 	`echo '---NET---'; awk 'NR>2 && $1!="lo:"{gsub(":","",$1); rx+=$2; tx+=$10} END{print rx+0, tx+0}' /proc/net/dev; ` +
 	`echo '---UPTIME---'; awk '{print $1}' /proc/uptime; ` +
-	`echo '---OS---'; . /etc/os-release 2>/dev/null; if [ -n "$PRETTY_NAME" ]; then echo "$PRETTY_NAME"; else uname -sr; fi`
+	`echo '---OS---'; ( [ -r /etc/os-release ] && . /etc/os-release && [ -n "$PRETTY_NAME" ] && echo "$PRETTY_NAME" ) 2>/dev/null || uname -sr`
 
 const (
 	dialTimeout    = 5 * time.Second

@@ -19,4 +19,4 @@ func main() {
 	}
 }
 
-const appVersion = "v0.2.1"
+const appVersion = "v0.2.2"
